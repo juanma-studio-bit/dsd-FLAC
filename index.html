@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="hdtt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSD / FLAC COLLECTION</title>
+  <meta name="description" content="DSD / FLAC COLLECTION — High-Resolution Audiophile Music Catalog." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700;800&family=Playfair+Display:wght@600;700&family=Yrsa:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=4" />
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true"></div>
+  <div class="top-accent-bar" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" id="brandIcon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v3M12 19v3" opacity="0.45" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 id="brandTitle">DSD / FLAC COLLECTION</h1>
+          <span class="brand-sub" id="brandSub">HIGH DEFINITION AUDIOPHILE ARCHIVE</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-value" id="statAlbums">0</span>
+            <span class="stat-label">ALBUMS</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="statLabels">0</span>
+            <span class="stat-label">LABELS</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="statGenres">0</span>
+            <span class="stat-label">GENRES</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="statFormats">0</span>
+            <span class="stat-label">FORMATS</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="theme-dropdown" id="themeDropdown">
+            <button
+              class="theme-dropdown-trigger"
+              id="themeDropdownBtn"
+              aria-haspopup="true"
+              aria-expanded="false"
+              title="Switch appearance theme"
+            >
+              <span class="theme-trigger-icon" id="themeTriggerIcon">📼</span>
+              <span class="theme-trigger-label" id="themeTriggerLabel">HDTT</span>
+              <svg class="chevron-icon" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="theme-dropdown-menu hidden" id="themeDropdownMenu" role="menu">
+              <div class="theme-menu-title">APPEARANCE</div>
+              <button class="theme-option active" data-set-theme="hdtt" role="menuitem">
+                <span>📼</span><span>HDTT Classic</span>
+              </button>
+              <button class="theme-option" data-set-theme="rgb" role="menuitem">
+                <span>💡</span><span>RGB Pulse</span>
+              </button>
+              <button class="theme-option" data-set-theme="rpg" role="menuitem">
+                <span>⚔️</span><span>RPG Mode</span>
+              </button>
+              <button class="theme-option" data-set-theme="crimson" role="menuitem">
+                <span>🔴</span><span>Audiophile Dark</span>
+              </button>
+              <button class="theme-option" data-set-theme="cyberpunk" role="menuitem">
+                <span>⚡</span><span>Cyberpunk</span>
+              </button>
+              <button class="theme-option" data-set-theme="studio" role="menuitem">
+                <span>💿</span><span>Vinyl Studio</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="controls-section">
+      <div class="controls-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search artist, album, label, catalog (#HDTT...), track..."
+            autocomplete="off"
+          />
+          <button class="search-clear hidden" id="searchClear" aria-label="Clear search">✕</button>
+        </div>
+
+        <div class="filter-group">
+          <select id="labelFilter" aria-label="Filter by record label">
+            <option value="">All Labels</option>
+          </select>
+          <select id="genreFilter" aria-label="Filter by genre">
+            <option value="">All Genres</option>
+          </select>
+          <select id="qualityFilter" aria-label="Filter by quality">
+            <option value="">All Qualities</option>
+          </select>
+          <select id="sortFilter" aria-label="Sort collection">
+            <option value="recent">Newest First</option>
+            <option value="quality">Highest Quality</option>
+            <option value="title_asc">Album (A → Z)</option>
+            <option value="artist_asc">Artist (A → Z)</option>
+            <option value="year_desc">Year (Newest → Oldest)</option>
+            <option value="year_asc">Year (Oldest → Newest)</option>
+            <option value="tracks_desc">Most Tracks</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chips-row">
+        <div class="quick-chips" id="quickChips">
+          <button class="chip active" data-quick="">All</button>
+          <button class="chip" data-quick="PURE">✨ #PURE</button>
+          <button class="chip" data-quick="LIVE">🎙️ #LIVE</button>
+          <button class="chip" data-quick="MULTI">📀 Multi-Format</button>
+          <button class="chip" data-quick="IPI">🏷️ #IPI</button>
+        </div>
+        <div class="results-meta">
+          <span id="activeTagBadge" class="active-tag-badge hidden">
+            <span id="activeTagText"></span>
+            <button id="clearActiveTag" title="Clear tag filter">✕</button>
+          </span>
+          <span id="resultsCount" class="results-count">Loading collection...</span>
+          <button id="resetFiltersBtn" class="btn-reset hidden">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-rule" aria-hidden="true"></div>
+
+    <section class="album-grid" id="albumGrid" aria-live="polite"></section>
+
+    <section class="empty-state hidden" id="emptyState">
+      <div class="empty-icon">🎼</div>
+      <h3>No albums found</h3>
+      <p>Try adjusting your filters or search terms.</p>
+      <button class="btn-primary" id="emptyResetBtn">Show full collection</button>
+    </section>
+
+    <nav class="pagination hidden" id="pagination" aria-label="Pagination">
+      <button class="page-btn" id="prevPageBtn">← Previous</button>
+      <span class="page-info" id="pageInfo">Page 1 of 1</span>
+      <button class="page-btn" id="nextPageBtn">Next →</button>
+    </nav>
+  </main>
+
+  <div class="modal-overlay hidden" id="albumModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog album-modal-dialog">
+      <button class="modal-close" id="closeAlbumModal" aria-label="Close">✕</button>
+      <button class="modal-nav modal-nav-prev" id="modalPrevBtn" title="Previous album (←)">‹</button>
+      <button class="modal-nav modal-nav-next" id="modalNextBtn" title="Next album (→)">›</button>
+
+      <div class="album-modal-grid">
+        <div class="album-modal-left">
+          <div class="modal-cover-wrap" id="modalCoverWrap">
+            <img id="modalCover" src="" alt="" />
+            <div class="modal-cover-fallback hidden" id="modalCoverFallback">
+              <div class="vinyl-disc"></div>
+              <span id="modalCoverFallbackText">HDTT</span>
+            </div>
+          </div>
+
+          <div class="modal-left-meta">
+            <div class="modal-label-row">
+              <span class="pill pill-label" id="modalLabelBadge">HDTT</span>
+              <span class="pill pill-catalog hidden" id="modalCatalogBadge"></span>
+            </div>
+            <div class="modal-size-summary" id="modalSizeSummary"></div>
+          </div>
+
+          <div class="modal-tags-wrap" id="modalTagsWrap">
+            <div class="modal-tags-title">TAGS &amp; ARTISTS</div>
+            <div class="modal-tags-list" id="modalTagsList"></div>
+          </div>
+        </div>
+
+        <div class="album-modal-right">
+          <div class="modal-header-info">
+            <h2 id="modalTitle">Album Title</h2>
+            <p class="modal-artist" id="modalArtist">Artist Name</p>
+          </div>
+
+          <div class="meta-cards-grid">
+            <div class="meta-card">
+              <span class="meta-card-label">FORMAT</span>
+              <span class="meta-card-value" id="metaFormat">DSD</span>
+            </div>
+            <div class="meta-card">
+              <span class="meta-card-label">QUALITY</span>
+              <span class="meta-card-value" id="metaQuality">DSD256</span>
+            </div>
+            <div class="meta-card">
+              <span class="meta-card-label">GENRE</span>
+              <span class="meta-card-value" id="metaGenre">JAZZ</span>
+            </div>
+            <div class="meta-card">
+              <span class="meta-card-label">YEAR</span>
+              <span class="meta-card-value" id="metaYear">1960</span>
+            </div>
+          </div>
+
+          <div class="tracklist-section">
+            <div class="tracklist-header">
+              <div class="tracklist-title-wrap">
+                <span class="tracklist-icon">🎵</span>
+                <span class="tracklist-heading" id="tracklistHeading">TRACKLIST (0)</span>
+              </div>
+              <div class="edition-tabs" id="editionTabs"></div>
+            </div>
+            <div class="tracklist-box" id="tracklistBox"></div>
+          </div>
+
+          <!-- 2 Action Buttons (MusicBrainz, Discogs) -->
+          <div class="modal-actions">
+            <a id="btnMusicBrainz" class="action-btn action-mb" href="#" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+              </svg>
+              <span>MUSICBRAINZ</span>
+            </a>
+            <a id="btnDiscogs" class="action-btn action-discogs" href="#" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="3" />
+              </svg>
+              <span>DISCOGS</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>DSD / FLAC COLLECTION</span>
+      <span id="footerUpdated"></span>
+    </div>
+  </footer>
+
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>
